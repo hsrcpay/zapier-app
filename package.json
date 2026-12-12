@@ -1,0 +1,18 @@
+{
+  "name": "hsrcpay-zapier",
+  "version": "1.0.1",
+  "description": "HSRCPay integration for Zapier: payment triggers and payment actions.",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "validate": "zapier-platform validate",
+    "push": "zapier-platform push"
+  },
+  "dependencies": {
+    "zapier-platform-core": "^16.0.0"
+  }
+}
