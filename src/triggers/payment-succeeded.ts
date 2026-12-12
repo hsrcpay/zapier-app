@@ -1,8 +1,6 @@
-'use strict';
+import { paymentHookTrigger } from '../lib/payment-hook';
 
-const { paymentHookTrigger } = require('../lib/payment-hook');
-
-module.exports = paymentHookTrigger({
+export const paymentSucceeded = paymentHookTrigger({
   key: 'payment_succeeded',
   event: 'payment.succeeded',
   status: 'SUCCEEDED',

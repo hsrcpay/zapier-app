@@ -1,5 +1,5 @@
 {
-  "name": "hsrcpay-zapier",
+  "name": "hsrcpay-zapier-app",
   "version": "1.0.1",
   "description": "HSRCPay integration for Zapier: payment triggers and payment actions.",
   "main": "index.js",
@@ -9,10 +9,17 @@
     "node": ">=18"
   },
   "scripts": {
-    "validate": "zapier-platform validate",
+    "build": "rm -rf dist && bun build src/index.ts --target=node --format=cjs --outdir=dist --external zapier-platform-core",
+    "typecheck": "tsc --noEmit",
+    "check": "bun run typecheck && bun run build && zapier-platform validate",
+    "_zapier-build": "bun run typecheck && bun run build",
     "push": "zapier-platform push"
   },
   "dependencies": {
     "zapier-platform-core": "^16.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
   }
 }
