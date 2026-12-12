@@ -13,7 +13,7 @@ export type TInstallationMe = {
   client_id: string;
   platform: string;
   site_url: string;
-  accounts: { account_id: string; permissions: Record<string, string[]> }[];
+  accounts: { account_id: string; name: string | null; permissions: Record<string, string[]> }[];
 };
 
 /** Amounts are minor units everywhere (string in webhooks, number or string in the API). */

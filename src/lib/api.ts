@@ -47,7 +47,7 @@ export const accountField: TInputField = {
   key: 'account_id',
   label: 'Account',
   required: true,
-  dynamic: 'account_list.account_id.account_id',
+  dynamic: 'account_list.account_id.name',
   altersDynamicFields: true,
   helpText: 'The HSRCPay account to use. Only accounts you approved when connecting are listed.',
 };

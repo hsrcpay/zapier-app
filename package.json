@@ -1,6 +1,6 @@
 {
   "name": "hsrcpay-zapier-app",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "HSRCPay integration for Zapier: payment triggers and payment actions.",
   "main": "index.js",
   "license": "MIT",

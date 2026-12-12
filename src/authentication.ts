@@ -51,7 +51,11 @@ export const authentication = {
   // The installation and the accounts it reaches; needs no account id.
   test: { url: `${API_URL}/v1/oauth/me` },
   connectionLabel: (_z: ZObject, bundle: Bundle<TEnvelope<TInstallationMe>>): string => {
-    const me = bundle.inputData.success ? bundle.inputData.data : null;
-    return me?.accounts.map((account) => account.account_id).join(', ') || 'HSRCPay';
+    // One connection can reach several accounts; each step picks its account. Label: the first account's name.
+    const accounts = bundle.inputData.success ? bundle.inputData.data.accounts : [];
+    const first = accounts[0];
+    if (!first) return 'HSRCPay';
+    const name = first.name ?? first.account_id;
+    return accounts.length > 1 ? `${name} (+${accounts.length - 1} more)` : name;
   },
 };
