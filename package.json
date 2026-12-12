@@ -6,7 +6,7 @@
   "license": "MIT",
   "private": true,
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "scripts": {
     "build": "rm -rf dist && bun build src/index.ts --target=node --format=cjs --outdir=dist --external zapier-platform-core",
@@ -18,11 +18,11 @@
     "push": "zapier-platform push"
   },
   "dependencies": {
-    "zapier-platform-core": "^16.0.0"
+    "zapier-platform-core": "^19.2.1"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "zapier-platform-cli": "^16.0.0",
+    "zapier-platform-cli": "^19.4.0",
     "typescript": "^5.6.0"
   }
 }
