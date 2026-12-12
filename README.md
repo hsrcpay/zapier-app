@@ -33,15 +33,16 @@ refreshed automatically on a 401.
 
 ## Develop and release
 
+Bun only; the Zapier CLI is a dev dependency.
+
 ```bash
 bun install
 bun run typecheck && bun run build
-npm install -g zapier-platform-cli
-zapier-platform login
-zapier-platform link                    # pick "HSRCPay" (App253156)
-zapier-platform env:set 1.0.1 CLIENT_ID=hsrcpay_zapier CLIENT_SECRET=unused
-zapier-platform validate
-zapier-platform push                    # runs `_zapier-build` (typecheck + build) first
+bun run zapier login
+bun run zapier link                     # pick "HSRCPay" (App253156)
+bun run zapier env:set 1.0.1 CLIENT_ID=hsrcpay_zapier CLIENT_SECRET=unused
+bun run validate
+bun run push                            # runs `_zapier-build` (typecheck + build) first
 ```
 
 Amounts are minor units in the API; the actions take major units (`149.90`) and Zap fields add `amount_major` /
