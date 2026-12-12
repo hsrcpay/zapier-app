@@ -10,7 +10,7 @@ const perform = async (z: ZObject, _bundle: Bundle): Promise<TAccountOption[]> =
   return me.accounts.map((account) => ({
     id: account.account_id,
     account_id: account.account_id,
-    name: account.name ? `${account.name} (${account.account_id})` : account.account_id,
+    name: account.name ?? account.account_id,
   }));
 };
 
@@ -20,6 +20,6 @@ export const accountList = {
   display: { label: 'List Accounts', description: 'Lists the accounts this connection reaches.', hidden: true },
   operation: {
     perform,
-    sample: { id: 'acct_sample', account_id: 'acct_sample', name: 'Acme (acct_sample)' } satisfies TAccountOption,
+    sample: { id: 'acct_sample', account_id: 'acct_sample', name: 'Acme' } satisfies TAccountOption,
   },
 };
