@@ -4,6 +4,9 @@ import type { TEnvelope, TInstallationMe } from './lib/types';
 
 const tokenRequestHeaders = { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' };
 
+/** Public and fixed (HSRCPay's catalog client id for Zapier), so it lives in code and needs no environment variable. */
+const CLIENT_ID = 'hsrcpay_zapier';
+
 /**
  * OAuth 2 authorization code with PKCE (S256). HSRCPay treats Zapier as a public client: no client secret, PKCE and
  * the registered return URL prove the client. Access tokens live 15 minutes; refresh tokens rotate on every use.
@@ -14,7 +17,7 @@ export const authentication = {
     authorizeUrl: {
       url: 'https://dashboard.hsrcpay.com/oauth/authorize',
       params: {
-        client_id: '{{process.env.CLIENT_ID}}',
+        client_id: CLIENT_ID,
         state: '{{bundle.inputData.state}}',
         redirect_uri: '{{bundle.inputData.redirect_uri}}',
         response_type: 'code',
@@ -26,7 +29,7 @@ export const authentication = {
       headers: tokenRequestHeaders,
       body: {
         grant_type: 'authorization_code',
-        client_id: '{{process.env.CLIENT_ID}}',
+        client_id: CLIENT_ID,
         code: '{{bundle.inputData.code}}',
         code_verifier: '{{bundle.inputData.code_verifier}}',
         redirect_uri: '{{bundle.inputData.redirect_uri}}',
@@ -38,7 +41,7 @@ export const authentication = {
       headers: tokenRequestHeaders,
       body: {
         grant_type: 'refresh_token',
-        client_id: '{{process.env.CLIENT_ID}}',
+        client_id: CLIENT_ID,
         refresh_token: '{{bundle.authData.refresh_token}}',
       },
     },
