@@ -1,4 +1,3 @@
-import type { Bundle, ZObject } from 'zapier-platform-core';
 
 /** Every HSRCPay response: the standard envelope. */
 export type TEnvelope<T> =
@@ -65,8 +64,6 @@ export type TAccountInput = { account_id: string };
 
 /** What a REST hook stores between subscribe and unsubscribe. */
 export type TSubscribeData = { id: string; account_id: string };
-
-export type TPerform<TInput, TResult> = (z: ZObject, bundle: Bundle<TInput>) => Promise<TResult>;
 
 /** The parts of a Zapier input field this app uses. */
 export type TInputField = {
