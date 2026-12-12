@@ -87,7 +87,7 @@ export function paymentHookTrigger(options: {
   return {
     key: options.key,
     noun: 'Payment',
-    display: { label: options.label, description: options.description, important: true },
+    display: { label: options.label, description: options.description },
     operation: {
       type: 'hook' as const,
       inputFields: [accountField],

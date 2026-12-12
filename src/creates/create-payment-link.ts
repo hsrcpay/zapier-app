@@ -37,7 +37,6 @@ export const createPaymentLink = {
   display: {
     label: 'Create Payment Link',
     description: 'Creates a fixed-amount payment link and returns its URL.',
-    important: true,
   },
   operation: {
     inputFields,

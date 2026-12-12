@@ -25,7 +25,7 @@ const inputFields: TInputField[] = [
 export const refundPayment = {
   key: 'refund_payment',
   noun: 'Refund',
-  display: { label: 'Refund Payment', description: 'Refunds a payment in full.', important: true },
+  display: { label: 'Refund Payment', description: 'Refunds a payment in full.' },
   operation: {
     inputFields,
     perform,
