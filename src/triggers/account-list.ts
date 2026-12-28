@@ -1,12 +1,12 @@
 import type { Bundle, ZObject } from 'zapier-platform-core';
 import { API_URL, hsrcpay } from '../lib/api';
-import type { TInstallationMe } from '../lib/types';
+import type { TConnectionMe } from '../lib/types';
 
 type TAccountOption = { id: string; account_id: string; name: string };
 
 /** Hidden trigger behind the account dropdown: the accounts this connection reaches, by name. */
 const perform = async (z: ZObject, _bundle: Bundle): Promise<TAccountOption[]> => {
-  const me = await hsrcpay<TInstallationMe>(z, { url: `${API_URL}/v1/oauth/me` });
+  const me = await hsrcpay<TConnectionMe>(z, { url: `${API_URL}/v1/oauth/me` });
   return me.accounts.map((account) => ({
     id: account.account_id,
     account_id: account.account_id,
