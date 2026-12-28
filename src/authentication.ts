@@ -1,6 +1,6 @@
 import type { Bundle, ZObject } from 'zapier-platform-core';
 import { API_URL } from './lib/api';
-import type { TEnvelope, TInstallationMe } from './lib/types';
+import type { TEnvelope, TConnectionMe } from './lib/types';
 
 const tokenRequestHeaders = { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' };
 
@@ -48,9 +48,9 @@ export const authentication = {
     enablePkce: true,
     autoRefresh: true,
   },
-  // The installation and the accounts it reaches; needs no account id.
+  // The connection and the accounts it reaches; needs no account id.
   test: { url: `${API_URL}/v1/oauth/me` },
-  connectionLabel: (_z: ZObject, bundle: Bundle<TEnvelope<TInstallationMe>>): string => {
+  connectionLabel: (_z: ZObject, bundle: Bundle<TEnvelope<TConnectionMe>>): string => {
     // One connection can reach several accounts; each step picks its account. Label: the first account's name.
     const accounts = bundle.inputData.success ? bundle.inputData.data.accounts : [];
     const first = accounts[0];

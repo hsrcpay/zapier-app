@@ -7,9 +7,9 @@ export const CURRENCIES = ['TRY', 'USD', 'EUR', 'GBP'] as const;
 export type TCurrency = (typeof CURRENCIES)[number];
 
 /** `GET /v1/oauth/me`. */
-export type TInstallationMe = {
-  object: 'installation';
-  installation_id: string;
+export type TConnectionMe = {
+  object: 'connection';
+  connection_id: string;
   client_id: string;
   platform: string;
   site_url: string;
